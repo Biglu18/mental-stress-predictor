@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mental Stress Predictor</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f4f8;
+            display: flex;
+            justify-content: center;
+            padding: 30px;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            width: 500px;
+        }
+        h1 {
+            text-align: center;
+            color: #2d3748;
+        }
+        label {
+            font-weight: bold;
+            color: #4a5568;
+        }
+        input {
+            width: 100%;
+            padding: 8px;
+            margin: 6px 0 15px 0;
+            border: 1px solid #cbd5e0;
+            border-radius: 8px;
+            box-sizing: border-box;
+        }
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: #4299e1;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #3182ce;
+        }
+        .result {
+            margin-top: 20px;
+            text-align: center;
+            font-size: 24px;
+            font-weight: bold;
+            color: #2d3748;
+            padding: 15px;
+            background: #ebf8ff;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>🧠 Mental Stress Predictor</h1>
+    <form action="/predict" method="POST">
+        <label>Anxiety Level (0-21)</label>
+        <input type="number" name="anxiety_level" min="0" max="21" required>
+
+        <label>Self Esteem (0-30)</label>
+        <input type="number" name="self_esteem" min="0" max="30" required>
+
+        <label>Mental Health History (0 or 1)</label>
+        <input type="number" name="mental_health_history" min="0" max="1" required>
+
+        <label>Depression (0-27)</label>
+        <input type="number" name="depression" min="0" max="27" required>
+
+        <label>Headache (0-5)</label>
+        <input type="number" name="headache" min="0" max="5" required>
+
+        <label>Blood Pressure (0-3)</label>
+        <input type="number" name="blood_pressure" min="0" max="3" required>
+
+        <label>Sleep Quality (0-5)</label>
+        <input type="number" name="sleep_quality" min="0" max="5" required>
+
+        <label>Breathing Problem (0-5)</label>
+        <input type="number" name="breathing_problem" min="0" max="5" required>
+
+        <label>Noise Level (0-5)</label>
+        <input type="number" name="noise_level" min="0" max="5" required>
+
+        <label>Living Conditions (0-5)</label>
+        <input type="number" name="living_conditions" min="0" max="5" required>
+
+        <label>Safety (0-5)</label>
+        <input type="number" name="safety" min="0" max="5" required>
+
+        <label>Basic Needs (0-5)</label>
+        <input type="number" name="basic_needs" min="0" max="5" required>
+
+        <label>Academic Performance (0-5)</label>
+        <input type="number" name="academic_performance" min="0" max="5" required>
+
+        <label>Study Load (0-5)</label>
+        <input type="number" name="study_load" min="0" max="5" required>
+
+        <label>Teacher Student Relationship (0-5)</label>
+        <input type="number" name="teacher_student_relationship" min="0" max="5" required>
+
+        <label>Future Career Concerns (0-5)</label>
+        <input type="number" name="future_career_concerns" min="0" max="5" required>
+
+        <label>Social Support (0-3)</label>
+        <input type="number" name="social_support" min="0" max="3" required>
+
+        <label>Peer Pressure (0-5)</label>
+        <input type="number" name="peer_pressure" min="0" max="5" required>
+
+        <label>Extracurricular Activities (0-5)</label>
+        <input type="number" name="extracurricular_activities" min="0" max="5" required>
+
+        <label>Bullying (0-5)</label>
+        <input type="number" name="bullying" min="0" max="5" required>
+
+        <button type="submit">Predict My Stress Score</button>
+    </form>
+
+    {% if score is defined %}
+    <div class="result">
+        🎯 Your Stress Score: {{ score }} / 100
+    </div>
+    {% endif %}
+</div>
+</body>
+</html>
